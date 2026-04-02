@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop List - Cadbury Distribution Portal</title>
+    <link rel="stylesheet" href="static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <div class="main-content">
+        <div class="page-header-banner fade-in">
+            <div class="banner-content">
+                <h1>Shop List</h1>
+                <p>Manage all the shops you sell to.</p>
+            </div>
+        </div>
+
+        <div class="form-container fade-in" style="animation-delay: 0.1s;">
+            <h3 style="margin-bottom: 2rem; color: var(--cadbury-purple-dark);"><i class="fas fa-plus-circle"></i> Add New Shop</h3>
+            <form id="addShopForm">
+                <div style="display: flex; gap: 2rem; align-items: flex-end;">
+                    <div class="form-group" style="flex: 1;">
+                        <label>Shop Name</label>
+                        <input type="text" id="shopName" placeholder="Enter shop name..." required style="width: 100%;">
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="height: 52px; margin-bottom: 2px;">
+                        <i class="fas fa-plus-circle"></i> Add Shop
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div class="table-container fade-in" style="animation-delay: 0.2s;">
+            <h3 style="margin-bottom: 2rem; color: var(--cadbury-purple-dark);"><i class="fas fa-wallet"></i> Money & Balances</h3>
+            
+            <div class="search-container" style="display: flex; gap: 10px; max-width: 500px;">
+                <div style="position: relative; flex: 1;">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="shopsSearch" class="search-input" placeholder="Search shop name..." onkeyup="filterTable('shopsSearch', 'shopsTable')">
+                </div>
+            </div>
+
+            <table id="shopsTable">
+                <thead>
+                    <tr>
+                        <th>Shop Name</th>
+                        <th>Bill Amount</th>
+                        <th>Paid Amount</th>
+                        <th>Remaining Balance</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="shopsTableBody">
+                    <tr><td colspan="5" style="text-align: center; padding: 2rem;">Loading shops...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="js/supabase.js"></script>
+    <script src="js/ui.js"></script>
+    <script>
+        async function loadShops() {
+            // Placeholder: This is where you will fetch data from Supabase
+            const shopsTableBody = document.getElementById('shopsTableBody');
+            shopsTableBody.innerHTML = `
+                <tr>
+                    <td colspan="5" style="text-align: center; padding: 2rem; color: var(--text-muted);">
+                        Connect Supabase in js/supabase.js to see your shops!
+                    </td>
+                </tr>
+            `;
+        }
+
+        document.getElementById('addShopForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('shopName').value;
+            alert('Adding shop: ' + name + '\n(Note: This requires Supabase setup)');
+            document.getElementById('shopName').value = '';
+        });
+
+        loadShops();
+    </script>
+</body>
+</html>

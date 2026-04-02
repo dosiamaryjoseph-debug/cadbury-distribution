@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Order - Cadbury Distribution Portal</title>
+    <link rel="stylesheet" href="static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <div class="main-content">
+        <div class="page-header-banner fade-in">
+            <div class="banner-content">
+                <h1>Sell Products / New Order</h1>
+                <p>Create a new bill for a shop.</p>
+            </div>
+        </div>
+
+        <div class="form-container fade-in" style="animation-delay: 0.1s;">
+            <h3 style="margin-bottom: 2rem; color: var(--cadbury-purple-dark);"><i class="fas fa-truck-loading"></i> Create New Bill</h3>
+            <form id="orderForm">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;">
+                    <div class="form-group">
+                        <label>Which Shop?</label>
+                        <select id="shopSelector" required style="width: 100%; padding: 0.8rem;">
+                            <option value="" disabled selected>Select a Shop...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Bill Number</label>
+                        <input type="text" id="billNo" placeholder="e.g. 101" required style="width: 100%;">
+                    </div>
+                    <div class="form-group">
+                        <label>Total Bill Amount (₹)</label>
+                        <input type="number" step="0.01" id="totalAmount" placeholder="0.00" required style="width: 100%;">
+                    </div>
+                    <div class="form-group">
+                        <label>Money paid now (₹)</label>
+                        <input type="number" step="0.01" id="amountPaid" value="0" required style="width: 100%;">
+                    </div>
+                    <div class="form-group">
+                        <label>How was money paid?</label>
+                        <select id="paymentMethod" style="width: 100%; padding: 0.8rem;">
+                            <option value="Cash/Cheque">Cash/Cheque</option>
+                            <option value="GPay">GPay (Online)</option>
+                            <option value="ICICI Bank">ICICI Bank</option>
+                            <option value="CSB Bank">CSB Bank</option>
+                        </select>
+                    </div>
+                </div>
+                <div style="margin-top: 2rem;">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i> Save Bill
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div class="table-container fade-in" style="animation-delay: 0.2s;">
+            <h3 style="margin-bottom: 2rem; color: var(--cadbury-purple-dark);"><i class="fas fa-history"></i> Past Bills & Orders</h3>
+            
+            <div class="search-container">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="ordersSearch" class="search-input" placeholder="Search bill no or shop name..." style="padding-left: 2.8rem; width: 100%;" onkeyup="filterTable('ordersSearch', 'ordersTable')">
+            </div>
+
+            <table id="ordersTable">
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Bill No</th>
+                        <th>Shop Name</th>
+                        <th>This Bill</th>
+                        <th>Paid</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="ordersTableBody">
+                    <tr><td colspan="7" style="text-align: center; padding: 2rem;">No orders/bills yet.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="js/supabase.js"></script>
+    <script src="js/ui.js"></script>
+    <script>
+        async function setup() {
+            // Placeholder: This is where you will load shops and orders from Supabase
+        }
+        setup();
+    </script>
+</body>
+</html>

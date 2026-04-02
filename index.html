@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Cadbury Distribution Portal</title>
+    <link rel="stylesheet" href="static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- Supabase JS Library -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <!-- Sidebar injected via js/ui.js -->
+
+    <div class="main-content">
+        <div class="page-header-banner fade-in">
+            <div class="banner-content">
+                <h1>Main Dashboard</h1>
+                <p>Simple view of your stock and sales.</p>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card fade-in" style="animation-delay: 0.1s;">
+                <span>Registered Shops</span>
+                <div class="value" id="totalShops">0</div>
+                <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 10px;">Unique shops in your list</p>
+            </div>
+            <div class="stat-card fade-in" style="animation-delay: 0.2s;">
+                <span>Pending Bills</span>
+                <div class="value" id="pendingOrders">0</div>
+                <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 10px;">Waiting for completion</p>
+            </div>
+            <div class="stat-card fade-in" style="animation-delay: 0.3s; border-left: 4px solid var(--gold-primary);">
+                <span>Total Balance to Pay</span>
+                <div class="value" id="totalBalance" style="color: #D63031;">₹0.00</div>
+                <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 10px;">Money you need to collect</p>
+            </div>
+        </div>
+
+        <div class="table-container fade-in" style="animation-delay: 0.4s;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <h3>Recent Sales/Orders</h3>
+                <a href="orders.html" class="btn btn-primary" style="padding: 0.6rem 1.2rem; font-size: 0.9rem;">
+                    <i class="fas fa-plus"></i> Add New Sale
+                </a>
+            </div>
+
+            <div class="search-container" style="display: flex; gap: 10px; max-width: 500px;">
+                <div style="position: relative; flex: 1;">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="dashboardSearch" class="search-input" placeholder="Quick search for bills or shops...">
+                </div>
+            </div>
+
+            <table id="salesTable">
+                <thead>
+                    <tr>
+                        <th>Date & Time</th>
+                        <th>Bill No</th>
+                        <th>Shop Name</th>
+                        <th>Total Price</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="recentOrdersBody">
+                    <tr><td colspan="5" style="text-align: center; padding: 2rem;">Loading data...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="js/supabase.js"></script>
+    <script src="js/ui.js"></script>
+    <script>
+        // Initialize Dashboard Data (Placeholder until Supabase keys are added)
+        async function loadDashboard() {
+            // ... load data ...
+        }
+        loadDashboard();
+    </script>
+</body>
+</html>
